@@ -1,0 +1,45 @@
+.footer {
+  background: #0D1117;
+  border-top: 1px solid #21262D;
+  padding: 24px 0;
+}
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.left, .right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mono {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: #512BD4;
+}
+.sep { color: #30363D; }
+.copy {
+  font-size: 0.8rem;
+  color: #4D5562;
+}
+.built {
+  font-size: 0.78rem;
+  color: #4D5562;
+}
+.techTag {
+  font-family: 'Fira Code', monospace;
+  color: #7B5CF0;
+}
+.codeLine {
+  border-top: 1px solid #21262D;
+  padding-top: 10px;
+}
+.codeComment {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.68rem;
+  color: #30363D;
+}

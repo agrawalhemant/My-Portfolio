@@ -1,0 +1,273 @@
+.section {
+  padding: 100px 0;
+  background: #0D1117;
+  position: relative;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #30363D, transparent);
+}
+
+.sectionHeader { margin-bottom: 56px; }
+.sectionLabel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #00FF41;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.labelLine {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: #00FF41;
+}
+.sectionTitle {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: #E6EDF3;
+  margin-bottom: 14px;
+}
+.sectionDesc {
+  font-size: 1rem;
+  color: #8B949E;
+  max-width: 560px;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Info column */
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.infoCard, .logCard {
+  overflow: hidden;
+}
+.infoBody {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.infoPrompt {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.8rem;
+  color: #512BD4;
+  flex-shrink: 0;
+}
+.infoLabel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #4D5562;
+  letter-spacing: 0.08em;
+  min-width: 80px;
+}
+.infoValue {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  color: #8B949E;
+  text-decoration: none;
+  transition: color 0.2s;
+  word-break: break-all;
+}
+.infoValue:hover { color: #E6EDF3; }
+.infoGreen { color: #00FF41 !important; }
+
+/* Log */
+.logBody {
+  padding: 14px 18px;
+  min-height: 120px;
+  max-height: 180px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.logBody::-webkit-scrollbar { width: 3px; }
+.logBody::-webkit-scrollbar-thumb { background: #30363D; }
+.logLine {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  color: #4D5562;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.logResponse { color: #00FF41; }
+.logError    { color: #FF5F57; }
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border: 1.5px solid rgba(81,43,212,0.3);
+  border-top-color: #512BD4;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Form Card */
+.formCard { overflow: hidden; }
+.form {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Form Header */
+.formHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #1C2128;
+  border: 1px solid #30363D;
+  border-radius: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+}
+.methodBadge {
+  background: #512BD4;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+.endpoint { color: #79B8FF; flex: 1; }
+.protocol { color: #4D5562; }
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+}
+.fieldPrompt { color: #4D5562; }
+.fieldKey    { color: #79B8FF; }
+.fieldColon  { color: #8B949E; }
+
+.input {
+  background: #0D1117;
+  border: 1px solid #30363D;
+  border-radius: 6px;
+  color: #E6EDF3;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.82rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.input::placeholder { color: #4D5562; }
+.input:focus {
+  border-color: #512BD4;
+  box-shadow: 0 0 0 3px rgba(81,43,212,0.15);
+}
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.6;
+}
+
+/* Form Footer */
+.formFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.payloadNote {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #4D5562;
+  word-break: break-all;
+}
+
+/* Submit */
+.submitBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: #512BD4;
+  border: 1px solid #512BD4;
+  border-radius: 6px;
+  padding: 13px 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 20px rgba(81,43,212,0.3);
+}
+.submitBtn:hover:not(:disabled) {
+  background: #6B45E8;
+  box-shadow: 0 0 36px rgba(81,43,212,0.55);
+  transform: translateY(-1px);
+}
+.submitBtn:disabled {
+  cursor: not-allowed;
+}
+.submitBtnSuccess {
+  background: rgba(0,255,65,0.12);
+  border-color: rgba(0,255,65,0.4);
+  color: #00FF41;
+  box-shadow: 0 0 20px rgba(0,255,65,0.2);
+}
+.submitPrompt { color: rgba(255,255,255,0.6); }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .section { padding: 72px 0; }
+  .sectionHeader { margin-bottom: 36px; }
+  .submitBtn { width: 100%; }
+  .formHeader { flex-wrap: wrap; row-gap: 4px; }
+  .endpoint { word-break: break-all; min-width: 0; }
+  .form { padding: 16px; gap: 16px; }
+  .infoBody { padding: 12px 14px; }
+}

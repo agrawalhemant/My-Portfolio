@@ -1,0 +1,285 @@
+.section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, #0D1117 0%, #111820 50%, #0D1117 100%);
+  position: relative;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #30363D, transparent);
+}
+
+/* Section Header */
+.sectionHeader {
+  margin-bottom: 56px;
+}
+.sectionLabel {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #00FF41;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.labelLine {
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: #00FF41;
+  flex-shrink: 0;
+}
+.sectionTitle {
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: #E6EDF3;
+  margin-bottom: 14px;
+}
+.sectionDesc {
+  font-size: 1rem;
+  color: #8B949E;
+  max-width: 560px;
+}
+
+/* Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* Card */
+.card {
+  background: #161B22;
+  border: 1px solid #30363D;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(81,43,212,0), rgba(81,43,212,0));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: #512BD4;
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px rgba(81,43,212,0.4), 0 16px 48px rgba(0,0,0,0.5), 0 0 30px rgba(81,43,212,0.15);
+}
+.card:hover::before {
+  background: linear-gradient(135deg, #512BD4, #7B5CF0);
+}
+
+/* Card Header — IDE tab bar */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #1C2128;
+  border-bottom: 1px solid #30363D;
+}
+.tabDots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.dot {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+}
+.dotRed    { background: #FF5F57; }
+.dotYellow { background: #FFBD2E; }
+.dotGreen  { background: #28C840; }
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0D1117;
+  border: 1px solid #30363D;
+  border-top-width: 2px;
+  border-radius: 4px 4px 0 0;
+  padding: 4px 12px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.tabIcon { font-size: 0.8rem; }
+.tabName {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.72rem;
+  color: #8B949E;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.statusDot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.statusText {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Card Body */
+.cardBody {
+  flex: 1;
+  padding: 0;
+}
+
+/* Code area */
+.codeArea {
+  display: flex;
+  background: #0D1117;
+  border-bottom: 1px solid #21262D;
+  padding: 10px 0;
+}
+.lineNumbers {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px;
+  border-right: 1px solid #21262D;
+  text-align: right;
+  min-width: 36px;
+  user-select: none;
+}
+.lineNumbers span {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #4D5562;
+  line-height: 1.6;
+}
+.codeContent {
+  padding: 0 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+.codeComment  { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #4D5562; width: 100%; font-style: italic; }
+.codeKeyword  { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #F97583; }
+.codeFn       { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #79B8FF; }
+.codeBrace    { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #8B949E; }
+
+/* Project info */
+.projectInfo {
+  padding: 18px 20px 16px;
+}
+.projectTitle {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #E6EDF3;
+  margin-bottom: 10px;
+}
+.projectDesc {
+  font-size: 0.87rem;
+  color: #8B949E;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Card Footer */
+.cardFooter {
+  padding: 12px 20px 16px;
+  background: #1C2128;
+  border-top: 1px solid #21262D;
+}
+.footerLine {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.65rem;
+  color: #4D5562;
+  margin-bottom: 10px;
+}
+.actions {
+  display: flex;
+  gap: 10px;
+}
+.actionBtn, .actionBtnDisabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+.actionBtn {
+  background: rgba(81,43,212,0.1);
+  color: #8B949E;
+  border: 1px solid #30363D;
+}
+.actionBtn:hover {
+  background: rgba(81,43,212,0.2);
+  color: #E6EDF3;
+  border-color: #512BD4;
+}
+.actionBtnPrimary {
+  background: rgba(81,43,212,0.15);
+  color: #7B5CF0;
+  border: 1px solid rgba(81,43,212,0.35);
+}
+.actionBtnPrimary:hover {
+  background: rgba(81,43,212,0.25);
+  color: #E6EDF3;
+}
+.actionBtnDisabled {
+  background: rgba(48,54,61,0.4);
+  color: #4D5562;
+  border: 1px solid #21262D;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .section { padding: 72px 0; }
+  .sectionHeader { margin-bottom: 36px; }
+  .cardHeader { gap: 6px; padding: 8px 10px; }
+  .tabName { font-size: 0.65rem; }
+  .statusText { display: none; }
+  .projectInfo { padding: 14px 14px 12px; }
+  .cardFooter { padding: 10px 14px 14px; }
+}
