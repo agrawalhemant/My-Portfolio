@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import styles from './Projects.module.css';
 
 interface Tag {
@@ -85,6 +86,21 @@ const PROJECTS: Project[] = [
     statusLabel: 'OPEN SOURCE',
     tabColor: '#3ECF8E',
   },
+  {
+    id: 'dummy-project',
+    title: 'Dummy Project',
+    filename: 'DummyService.ts',
+    description: 'This is a temporary dummy project added to demonstrate the horizontal slider. It will be removed later.',
+    tags: [
+      { label: 'Test', variant: 'default' },
+    ],
+    backendNote: 'Dummy note',
+    liveUrl: null,
+    githubUrl: null,
+    statusColor: '#8B949E',
+    statusLabel: 'DUMMY',
+    tabColor: '#8B949E',
+  },
 ];
 
 function GitHubIcon() {
@@ -119,7 +135,157 @@ function tagClass(variant: string): string {
   return map[variant] ?? 'tag-default';
 }
 
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className={styles.card} role="listitem" aria-label={project.title}>
+      {/* IDE Tab bar */}
+      <div className={styles.cardHeader}>
+        <div className={styles.tabDots}>
+          <span className={`${styles.dot} ${styles.dotRed}`}    aria-hidden="true"/>
+          <span className={`${styles.dot} ${styles.dotYellow}`} aria-hidden="true"/>
+          <span className={`${styles.dot} ${styles.dotGreen}`}  aria-hidden="true"/>
+        </div>
+        <div className={styles.tab} style={{ borderTopColor: project.tabColor }}>
+          <span className={styles.tabIcon} style={{ color: project.tabColor }} aria-hidden="true">⬡</span>
+          <span className={styles.tabName}>{project.filename}</span>
+        </div>
+        <div className={styles.statusBadge}>
+          <span className={styles.statusDot} style={{ background: project.statusColor, boxShadow: `0 0 6px ${project.statusColor}` }} aria-hidden="true"/>
+          <span className={styles.statusText} style={{ color: project.statusColor }}>{project.statusLabel}</span>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className={styles.cardBody}>
+        {/* Line numbers + content */}
+        <div className={styles.codeArea}>
+          <div className={styles.lineNumbers} aria-hidden="true">
+            {['01','02','03','04','05','06'].map(n => <span key={n}>{n}</span>)}
+          </div>
+          <div className={styles.codeContent}>
+            <span className={styles.codeComment}>{'// ' + project.backendNote}</span>
+            <span className={styles.codeKeyword}>export default function </span>
+            <span className={styles.codeFn}>{project.title.replace(/\s+/g, '')}</span>
+            <span className={styles.codeBrace}>{'() {'}</span>
+          </div>
+        </div>
+
+        {/* Project info */}
+        <div className={styles.projectInfo}>
+          <h3 className={styles.projectTitle}>{project.title}</h3>
+          <p className={styles.projectDesc}>{project.description}</p>
+
+          {/* Tags */}
+          <div className={styles.tags} aria-label="Technologies used">
+            {project.tags.map(t => (
+              <span key={t.label} className={`tag ${tagClass(t.variant)}`}>{t.label}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Actions */}
+      <div className={styles.cardFooter}>
+        <div className={styles.footerLine}>{project.githubUrl ? '$ git remote -v' : '$ // repo not public'}</div>
+        <div className={styles.actions}>
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.actionBtn}
+              aria-label={`${project.title} GitHub repository`}
+              id={`project-${project.id}-github`}
+            >
+              <GitHubIcon />
+              <span>GitHub</span>
+            </a>
+          ) : (
+            <button className={styles.actionBtnDisabled} disabled aria-label="GitHub repository not available">
+              <GitHubIcon />
+              <span>GitHub</span>
+            </button>
+          )}
+
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+              aria-label={`${project.title} live demo`}
+              id={`project-${project.id}-live`}
+            >
+              <ExternalLinkIcon />
+              <span>Live Demo</span>
+            </a>
+          ) : (
+            <button className={styles.actionBtnDisabled} disabled aria-label="Live demo not available">
+              <ExternalLinkIcon />
+              <span>Live Demo</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
+  const hasMore = PROJECTS.length > 3;
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const thumb1Ref = useRef<HTMLDivElement>(null);
+  const thumb2Ref = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasMore) return;
+    const el = sliderRef.current;
+    if (!el) return;
+
+    let animationId: number;
+    let lastTime = performance.now();
+
+    // Initial silent jump to keep away from the native left wall
+    setTimeout(() => {
+      if (el && el.scrollLeft === 0) {
+        el.scrollLeft = el.scrollWidth / 3;
+      }
+    }, 100);
+
+    const loop = (time: number) => {
+      const dt = time - lastTime;
+      lastTime = time;
+
+      if (el) {
+        const W = el.scrollWidth / 3;
+
+        // Auto move if not being interacted with
+        if (!isHoveredRef.current) {
+          el.scrollLeft += (dt * 0.03); 
+        }
+        
+        // Native infinite loop boundary jump allowing omni-directional scrolls
+        if (el.scrollLeft < 0.5 * W) {
+          el.scrollLeft += W;
+        } else if (el.scrollLeft >= 1.5 * W) {
+          el.scrollLeft -= W;
+        }
+
+        // Sync Custom Scrollbar wrapping logic
+        if (thumb1Ref.current && thumb2Ref.current && W > 0) {
+          const progress = (el.scrollLeft % W) / W;
+          thumb1Ref.current.style.left = `${progress * 100}%`;
+          thumb2Ref.current.style.left = `${(progress * 100) - 100}%`;
+        }
+      }
+      animationId = requestAnimationFrame(loop);
+    };
+
+    animationId = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(animationId);
+  }, [hasMore]);
+
   return (
     <section id="projects" className={styles.section} aria-label="Projects">
       <div className="container">
@@ -137,102 +303,78 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* Cards */}
-        <div className={styles.grid} role="list">
-          {PROJECTS.map((project) => (
-            <article key={project.id} className={styles.card} role="listitem" aria-label={project.title}>
-              {/* IDE Tab bar */}
-              <div className={styles.cardHeader}>
-                <div className={styles.tabDots}>
-                  <span className={`${styles.dot} ${styles.dotRed}`}    aria-hidden="true"/>
-                  <span className={`${styles.dot} ${styles.dotYellow}`} aria-hidden="true"/>
-                  <span className={`${styles.dot} ${styles.dotGreen}`}  aria-hidden="true"/>
-                </div>
-                <div className={styles.tab} style={{ borderTopColor: project.tabColor }}>
-                  <span className={styles.tabIcon} style={{ color: project.tabColor }} aria-hidden="true">⬡</span>
-                  <span className={styles.tabName}>{project.filename}</span>
-                </div>
-                <div className={styles.statusBadge}>
-                  <span className={styles.statusDot} style={{ background: project.statusColor, boxShadow: `0 0 6px ${project.statusColor}` }} aria-hidden="true"/>
-                  <span className={styles.statusText} style={{ color: project.statusColor }}>{project.statusLabel}</span>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className={styles.cardBody}>
-                {/* Line numbers + content */}
-                <div className={styles.codeArea}>
-                  <div className={styles.lineNumbers} aria-hidden="true">
-                    {['01','02','03','04','05','06'].map(n => <span key={n}>{n}</span>)}
+        {/* Desktop View */}
+        <div className={styles.desktopOnly}>
+          {hasMore ? (
+            <>
+              <div 
+                className={styles.sliderWrapper} 
+                ref={sliderRef}
+                onMouseEnter={() => isHoveredRef.current = true}
+                onMouseLeave={() => isHoveredRef.current = false}
+                onTouchStart={() => isHoveredRef.current = true}
+                onTouchEnd={() => isHoveredRef.current = false}
+              >
+                <div className={styles.sliderTrack}>
+                  {/* Render 3 identical sets to buffer loop seamlessly */}
+                  <div className={styles.sliderSet} aria-hidden="true">
+                    {PROJECTS.map((project) => (
+                      <ProjectCard key={`dup-left-${project.id}`} project={project} />
+                    ))}
                   </div>
-                  <div className={styles.codeContent}>
-                    <span className={styles.codeComment}>{'// ' + project.backendNote}</span>
-                    <span className={styles.codeKeyword}>export default function </span>
-                    <span className={styles.codeFn}>{project.title.replace(/\s+/g, '')}</span>
-                    <span className={styles.codeBrace}>{'() {'}</span>
+                  <div className={styles.sliderSet}>
+                    {PROJECTS.map((project) => (
+                      <ProjectCard key={project.id} project={project} />
+                    ))}
                   </div>
-                </div>
-
-                {/* Project info */}
-                <div className={styles.projectInfo}>
-                  <h3 className={styles.projectTitle}>{project.title}</h3>
-                  <p className={styles.projectDesc}>{project.description}</p>
-
-                  {/* Tags */}
-                  <div className={styles.tags} aria-label="Technologies used">
-                    {project.tags.map(t => (
-                      <span key={t.label} className={`tag ${tagClass(t.variant)}`}>{t.label}</span>
+                  <div className={styles.sliderSet} aria-hidden="true">
+                    {PROJECTS.map((project) => (
+                      <ProjectCard key={`dup-right-${project.id}`} project={project} />
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Footer Actions */}
-              <div className={styles.cardFooter}>
-                <div className={styles.footerLine}>{project.githubUrl ? '$ git remote -v' : '$ // repo not public'}</div>
-                <div className={styles.actions}>
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionBtn}
-                      aria-label={`${project.title} GitHub repository`}
-                      id={`project-${project.id}-github`}
-                    >
-                      <GitHubIcon />
-                      <span>GitHub</span>
-                    </a>
-                  ) : (
-                    <button className={styles.actionBtnDisabled} disabled aria-label="GitHub repository not available">
-                      <GitHubIcon />
-                      <span>GitHub</span>
-                    </button>
-                  )}
-
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
-                      aria-label={`${project.title} live demo`}
-                      id={`project-${project.id}-live`}
-                    >
-                      <ExternalLinkIcon />
-                      <span>Live Demo</span>
-                    </a>
-                  ) : (
-                    <button className={styles.actionBtnDisabled} disabled aria-label="Live demo not available">
-                      <ExternalLinkIcon />
-                      <span>Live Demo</span>
-                    </button>
-                  )}
-                </div>
+              {/* Custom Wrapping Scrollbar */}
+              <div className={styles.customScrollTrack} aria-hidden="true">
+                <div 
+                  ref={thumb1Ref} 
+                  className={styles.customScrollThumb} 
+                  style={{ width: `${100 / PROJECTS.length}%` }} 
+                />
+                <div 
+                  ref={thumb2Ref} 
+                  className={styles.customScrollThumb} 
+                  style={{ width: `${100 / PROJECTS.length}%` }} 
+                />
               </div>
-            </article>
-          ))}
+            </>
+          ) : (
+            <div className={styles.grid} role="list">
+              {PROJECTS.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
         </div>
+        
+        {/* Mobile View */}
+        <div className={styles.mobileOnly}>
+          <div className={styles.grid} role="list">
+            {PROJECTS.slice(0, 3).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+        
+        {/* All Projects Button */}
+        {hasMore && (
+          <div className={styles.allProjectsWrapper}>
+            <a href="#projects" className={styles.allProjectsBtn}>
+              <span style={{ color: '#00FF41' }}>$</span> ./view_all.sh
+            </a>
+          </div>
+        )}
       </div>
     </section>
   );

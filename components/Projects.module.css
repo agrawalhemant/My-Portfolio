@@ -269,9 +269,101 @@
   opacity: 0.6;
 }
 
+/* Slider (Desktop only) */
+.sliderWrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  width: 100%;
+  padding-top: 16px;
+  padding-bottom: 64px; /* Extends bounds to prevent bottom drop-shadows from clipping */
+  margin-top: -16px;
+  /* Hide Native Scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: auto;
+}
+.sliderWrapper::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Horizontal Wrapping Scrollbar */
+.customScrollTrack {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(13, 17, 23, 0.8);
+  border-radius: 3px;
+  overflow: hidden;
+  z-index: 10;
+}
+.customScrollThumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #512BD4;
+  border-radius: 3px;
+  will-change: left;
+}
+.sliderTrack {
+  display: flex;
+  width: max-content;
+}
+.sliderSet {
+  display: flex;
+  gap: 24px;
+  padding-right: 24px;
+}
+.sliderSet > * {
+  width: 350px; /* Fixed width for cards in slider */
+  flex-shrink: 0;
+}
+
+/* All Projects Button */
+.allProjectsWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+.allProjectsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #E6EDF3;
+  background: rgba(139,148,158,0.06);
+  border: 1px solid rgba(139,148,158,0.2);
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.allProjectsBtn:hover {
+  background: rgba(81,43,212,0.1);
+  border-color: #512BD4;
+  color: #7B5CF0;
+  box-shadow: 0 0 20px rgba(81,43,212,0.2);
+}
+
+/* Visibility Utilities */
+.desktopOnly { 
+  display: block; 
+  position: relative;
+}
+.mobileOnly { display: none; }
+
 /* Responsive */
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .desktopOnly { display: none; }
+  .mobileOnly { display: block; }
 }
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
