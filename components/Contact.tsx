@@ -141,7 +141,7 @@ export default function Contact() {
               <span className="terminal-title">POST /api/contact — hemant-api.dev</span>
             </div>
 
-            <form className={styles.form} onSubmit={handleSubmit} aria-label="Contact POST request form" noValidate>
+            <form className={styles.form} onSubmit={handleSubmit} aria-label="Contact POST request form" noValidate suppressHydrationWarning>
               <div className={styles.formHeader}>
                 <span className={styles.methodBadge}>POST</span>
                 <span className={styles.endpoint}>/api/v1/contact</span>
@@ -166,6 +166,7 @@ export default function Contact() {
                   autoComplete="name"
                   disabled={status === 'sending' || status === 'success'}
                   required
+                  suppressHydrationWarning
                 />
               </div>
 
@@ -187,6 +188,7 @@ export default function Contact() {
                   autoComplete="email"
                   disabled={status === 'sending' || status === 'success'}
                   required
+                  suppressHydrationWarning
                 />
               </div>
 
@@ -206,6 +208,7 @@ export default function Contact() {
                   className={styles.input}
                   placeholder="// optional"
                   disabled={status === 'sending' || status === 'success'}
+                  suppressHydrationWarning
                 />
               </div>
 
@@ -226,6 +229,7 @@ export default function Contact() {
                   rows={5}
                   disabled={status === 'sending' || status === 'success'}
                   required
+                  suppressHydrationWarning
                 />
               </div>
 
