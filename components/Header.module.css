@@ -30,11 +30,12 @@
   display: flex;
   align-items: center;
   gap: 2px;
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 1.1rem;
   font-weight: 600;
   text-decoration: none;
   flex-shrink: 0;
+  min-height: 44px;
 }
 .logoPrompt {
   color: #512BD4;
@@ -64,15 +65,18 @@
   gap: 4px;
 }
 .navLink {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.85rem;
   font-weight: 500;
   color: #8B949E;
-  padding: 8px 14px;
+  padding: 12px 14px;
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.2s ease;
   position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 .navLink .bracket {
   color: #512BD4;
@@ -118,7 +122,7 @@
   50%       { opacity: 0.5; box-shadow: none; }
 }
 .statusText {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.7rem;
   color: #00FF41;
   white-space: nowrap;
@@ -169,13 +173,14 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.9rem;
   color: #8B949E;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.2s ease;
+  min-height: 44px;
 }
 .mobileLinkPrompt {
   color: #512BD4;
@@ -188,8 +193,11 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 880px) {
+  .statusBadge { display: none; }
+}
 @media (max-width: 768px) {
-  .nav, .statusBadge { display: none; }
+  .nav { display: none; }
   .hamburger { display: flex; }
   .mobileMenu { display: flex; }
   .inner { gap: 16px; padding: 0 16px; height: 60px; }

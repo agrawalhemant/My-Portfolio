@@ -1,5 +1,5 @@
 .section {
-  padding: 100px 0;
+  padding: 60px 0;
   background: linear-gradient(180deg, #0D1117 0%, #111820 100%);
   position: relative;
 }
@@ -19,7 +19,7 @@
 }
 
 .sectionLabel {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -38,7 +38,7 @@
 }
 
 .sectionTitle {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 700;
   color: #E6EDF3;
@@ -84,14 +84,14 @@
 }
 
 .cardIcon {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.95rem;
   font-weight: 700;
   min-width: 24px;
 }
 
 .cardTitle {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.88rem;
   font-weight: 700;
   color: #E6EDF3;
@@ -99,9 +99,9 @@
 }
 
 .cardCount {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.65rem;
-  color: #4D5562;
+  color: #6E7681;
   background: #1C2128;
   border: 1px solid #30363D;
   border-radius: 10px;
@@ -128,13 +128,13 @@
 }
 
 .skillName {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.75rem;
   color: #8B949E;
 }
 
 .skillPct {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.68rem;
   font-weight: 600;
 }
@@ -160,7 +160,7 @@
 }
 
 .badge {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.75rem;
   color: #8B949E;
   background: rgba(139, 148, 158, 0.06);

@@ -1,5 +1,5 @@
 .section {
-  padding: 100px 0;
+  padding: 60px 0;
   background: linear-gradient(180deg, #0D1117 0%, #111820 50%, #0D1117 100%);
   position: relative;
 }
@@ -16,7 +16,7 @@
   margin-bottom: 56px;
 }
 .sectionLabel {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.15em;
@@ -34,7 +34,7 @@
   flex-shrink: 0;
 }
 .sectionTitle {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 700;
   color: #E6EDF3;
@@ -124,7 +124,7 @@
 }
 .tabIcon { font-size: 0.8rem; }
 .tabName {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.72rem;
   color: #8B949E;
   overflow: hidden;
@@ -143,7 +143,7 @@
   border-radius: 50%;
 }
 .statusText {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.62rem;
   white-space: nowrap;
   font-weight: 600;
@@ -172,9 +172,9 @@
   user-select: none;
 }
 .lineNumbers span {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.65rem;
-  color: #4D5562;
+  color: #6E7681;
   line-height: 1.6;
 }
 .codeContent {
@@ -184,17 +184,17 @@
   align-items: baseline;
   gap: 4px;
 }
-.codeComment  { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: #4D5562; width: 100%; font-style: italic; }
-.codeKeyword  { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #F97583; }
-.codeFn       { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #79B8FF; }
-.codeBrace    { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: #8B949E; }
+.codeComment  { font-family: var(--font-fira-code), monospace; font-size: 0.7rem; color: #6E7681; width: 100%; font-style: italic; }
+.codeKeyword  { font-family: var(--font-fira-code), monospace; font-size: 0.72rem; color: #F97583; }
+.codeFn       { font-family: var(--font-fira-code), monospace; font-size: 0.72rem; color: #79B8FF; }
+.codeBrace    { font-family: var(--font-fira-code), monospace; font-size: 0.72rem; color: #8B949E; }
 
 /* Project info */
 .projectInfo {
   padding: 18px 20px 16px;
 }
 .projectTitle {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 1.05rem;
   font-weight: 700;
   color: #E6EDF3;
@@ -219,9 +219,9 @@
   border-top: 1px solid #21262D;
 }
 .footerLine {
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.65rem;
-  color: #4D5562;
+  color: #6E7681;
   margin-bottom: 10px;
 }
 .actions {
@@ -232,7 +232,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.78rem;
   font-weight: 500;
   padding: 7px 14px;
@@ -241,6 +241,7 @@
   transition: all 0.2s ease;
   cursor: pointer;
   border: none;
+  min-height: 44px;
 }
 .actionBtn {
   background: rgba(81,43,212,0.1);
@@ -263,7 +264,7 @@
 }
 .actionBtnDisabled {
   background: rgba(48,54,61,0.4);
-  color: #4D5562;
+  color: #6E7681;
   border: 1px solid #21262D;
   cursor: not-allowed;
   opacity: 0.6;
@@ -331,7 +332,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Fira Code', monospace;
+  font-family: var(--font-fira-code), monospace;
   font-size: 0.85rem;
   font-weight: 600;
   color: #E6EDF3;

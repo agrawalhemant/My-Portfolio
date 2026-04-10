@@ -43,15 +43,29 @@ export default function Contact() {
     appendLog(`> Payload: { from: "${form.email}", subject: "${form.subject || '(none)'}" }`);
     appendLog('> Sending request...');
 
-    // Simulate network delay
-    await new Promise(r => setTimeout(r, 1800));
+    // Transmit via Next.js serverless route
+    try {
+      const resp = await fetch('/api/v1/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form)
+      });
 
-    // Since there's no real backend yet, we simulate a success
-    setStatus('success');
-    appendLog('< HTTP/1.1 200 OK');
-    appendLog('< Message delivered successfully.');
-    appendLog(`< Thank you, ${form.name}! I'll respond within 24h.`);
-    setForm({ name: '', email: '', subject: '', message: '' });
+      const payload = await resp.json();
+
+      if (!resp.ok) {
+        throw new Error(payload.error || 'Server rejected transmission');
+      }
+
+      setStatus('success');
+      appendLog(`< HTTP/1.1 200 OK`);
+      appendLog('< Message delivered via Resend gateway.');
+      appendLog(`< Thank you, ${form.name}! I'll get in touch with you soon.`);
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (err: any) {
+      setStatus('error');
+      appendLog(`✖ 500 ERROR: ${err.message}`);
+    }
   };
 
   return (
@@ -75,9 +89,9 @@ export default function Contact() {
             {/* Direct contact */}
             <div className={`terminal-window ${styles.infoCard}`} role="complementary" aria-label="Direct contact info">
               <div className="terminal-header">
-                <span className="terminal-dot red" aria-hidden="true"/>
-                <span className="terminal-dot yellow" aria-hidden="true"/>
-                <span className="terminal-dot green" aria-hidden="true"/>
+                <span className="terminal-dot red" aria-hidden="true" />
+                <span className="terminal-dot yellow" aria-hidden="true" />
+                <span className="terminal-dot green" aria-hidden="true" />
                 <span className="terminal-title">contact_info.sh</span>
               </div>
               <div className={styles.infoBody}>
@@ -113,9 +127,9 @@ export default function Contact() {
             {/* Response log terminal */}
             <div className={`terminal-window ${styles.logCard}`} role="log" aria-label="Connection log" aria-live="polite">
               <div className="terminal-header">
-                <span className="terminal-dot red"    aria-hidden="true"/>
-                <span className="terminal-dot yellow" aria-hidden="true"/>
-                <span className="terminal-dot green"  aria-hidden="true"/>
+                <span className="terminal-dot red" aria-hidden="true" />
+                <span className="terminal-dot yellow" aria-hidden="true" />
+                <span className="terminal-dot green" aria-hidden="true" />
                 <span className="terminal-title">connection.log</span>
               </div>
               <div className={styles.logBody}>
@@ -124,7 +138,7 @@ export default function Contact() {
                 ))}
                 {status === 'sending' && (
                   <p className={styles.logLine}>
-                    <span className={styles.spinner} aria-hidden="true"/> Transmitting...
+                    <span className={styles.spinner} aria-hidden="true" /> Transmitting...
                   </p>
                 )}
                 <div ref={logsEndRef} />
@@ -133,11 +147,11 @@ export default function Contact() {
           </div>
 
           {/* Right: Form */}
-          <div className={`terminal-window ${styles.formCard}`} role="main" aria-label="Contact form">
+          <div className={`terminal-window ${styles.formCard}`} role="region" aria-label="Contact form">
             <div className="terminal-header">
-              <span className="terminal-dot red"    aria-hidden="true"/>
-              <span className="terminal-dot yellow" aria-hidden="true"/>
-              <span className="terminal-dot green"  aria-hidden="true"/>
+              <span className="terminal-dot red" aria-hidden="true" />
+              <span className="terminal-dot yellow" aria-hidden="true" />
+              <span className="terminal-dot green" aria-hidden="true" />
               <span className="terminal-title">POST /api/contact — hemant-api.dev</span>
             </div>
 
@@ -245,7 +259,7 @@ export default function Contact() {
                   aria-label="Execute POST request to send message"
                 >
                   {status === 'sending' && (
-                    <><span className={styles.spinner} aria-hidden="true"/> Executing...</>
+                    <><span className={styles.spinner} aria-hidden="true" /> Executing...</>
                   )}
                   {status === 'idle' && (
                     <><span className={styles.submitPrompt}>▶</span> EXECUTE POST REQUEST</>
